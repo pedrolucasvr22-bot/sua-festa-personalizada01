@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Festa Personalizada- Dashboard Instagram</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+        * { font-family: 'Poppins', sans-serif; }
+        .glass { backdrop-filter: blur(20px); background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); }
+        .glow-pink { box-shadow: 0 0 30px rgba(255,106,157,0.45); }
+        .gradient-pink { background: linear-gradient(135deg, #ff3689e5 25%, #f5a5d1 20%, #f84f7a 100%); }
+        .logo-full { max-width: 100%; max-height: 80vh; width: auto; height: auto; }
+      
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState } = React;
+        
+        const App = () => {
+            const [activeTab, setActiveTab] = useState('home');
+            const [showContact, setShowContact] = useState(false);
+
+            const stats = [
+                { icon: '👥', number: '12.5K', label: 'Seguidores' },
+                { icon: '❤️', number: '89.3K', label: 'Curtidas' },
+                { icon: '👁️', number: '2.1M', label: 'Visualizações' },
+                { icon: '⭐', number: '+150', label: 'Eventos' }
+            ];
+
+            const festa = {
+                name: "Sua Festa Personalizada",
+                slogan: "Projetos criativos, personalizados e feitos com afeto para aniversários, maternidade & batizados!",
+                whatsapp: "https://wa.me/wa.me/88994753405?text=Olá, gostaria de mais informações sobre seus serviços!",
+                email: "mailto:suafesta.personalizada.gl@gmail.com?subject=Orçamento Festa&body=Olá, gostaria de um orçamento!",
+                instagram: "https://instagram.com/suafestaapersonalizada"
+            };
+
+            return (
+                <div className="min-h-screen gradient-pink text-white overflow-hidden">
+                    
+                    {/* Background Effects */}
+                    <div className="absolute inset-0">
+                        <div className="absolute -top-40 -right-40 w-80 h-80 bg-pink-400/20 rounded-full blur-3xl animate-pulse"></div>
+                        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-rose-300/20 rounded-full blur-3xl animate-pulse delay-1000"></div>
+                    </div>
+
+                    {/* Navbar */}
+                    <nav className="glass fixed top-0 w-full z-50 backdrop-blur-xl border-b border-white/20 py-4">
+                        <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
+                            <a href={festa.whatsapp} className="flex items-center gap-3">
+                                <img src="imagens/logo.png" alt="SUA FESTA PERSONALIZADA" className="h-14 w-auto rounded-2xl shadow-2xl glow-pink hover:scale-110 transition-all" />
+                                <div>
+                                    <div className="text-2xl md:text-3xl font-black bg-gradient-to-r from-white via-pink-400 to-rose-500 bg-clip-text text-transparent drop-shadow-lg">
+                                       SUA FESTA  
+                                    </div>
+                                    <div className="text-xs md:text-sm uppercase tracking-[0.35em] text-white/80">PERSONALIZADA</div>
+                                </div>
+                            </a>
+                            <div className="hidden md:flex space-x-4">
+                                <button onClick={() => setActiveTab('home')} className={`px-6 py-3 rounded-2xl font-bold transition-all ${activeTab === 'home' ? 'bg-pink-500/30 border-2 border-pink-400 glow-pink' : 'hover:bg-white/20'}`}>
+                                    🏠 HOME
+                                </button>
+                                <button onClick={() => setActiveTab('logo')} className={`px-6 py-3 rounded-2xl font-bold transition-all ${activeTab === 'logo' ? 'bg-pink-500/30 border-2 border-pink-400 glow-pink' : 'hover:bg-white/20'}`}>
+                                    🖼️ LOGO
+                                </button>
+                              
+                            </div>
+                            <button onClick={() => setShowContact('true')} className="px-6 py-3 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 rounded-2xl font-bold text-white shadow-lg hover:shadow-xl transition-all ml-4 glow-pink">
+                                💬 FAZER ORÇAMENTO
+                            </button>
+                        </div>
+                    </nav>
+
+                    <div className="pt-28 px-6 max-w-6xl mx-auto">
+                        
+                        {/* Hero */}
+                        {activeTab === 'home' && (
+                            <section className="text-center mb-24">
+                                <div className="glass p-8 md:p-16 lg:p-24 rounded-3xl mb-16 shadow-2xl border border-white/30 glow-pink">
+                                    <div className="flex flex-col items-center gap-6">
+                                        <img src="imagens/logo.png" alt="Logo" className="h-32 w-auto rounded-3xl shadow-2xl glow-pink" />
+                                        <h1 className="text-5xl md:text-7xl lg:text-9xl font-black bg-gradient-to-r from-white via-pink-400 to-rose-500 bg-clip-text text-transparent drop-shadow-2xl">
+                                            SUA FESTA
+                                        </h1>
+                                        <div className="text-2xl md:text-4xl lg:text-5xl font-black mb-8">
+                                            <span className="block bg-gradient-to-r from-white via-rose-300 to-pink-500 bg-clip-text text-transparent">PERSONALIZADA</span>
+                                            <span className="text-pink-200 font-normal text-xl md:text-2xl lg:text-3xl block mt-4 opacity-90">{festa.slogan}</span>
+                                        </div>
+                                    </div>
+                                    <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-12">
+                                        <a href={festa.whatsapp} className="px-10 py-5 lg:px-14 lg:py-7 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-2xl font-black rounded-3xl shadow-2xl hover:shadow-3xl text-white transition-all glow-pink w-full sm:w-auto">
+                                            💬 WHATSAPP
+                                        </a>
+                                        <a href={festa.instagram} target="_blank" className="px-10 py-5 lg:px-14 lg:py-7 bg-white text-pink-600 border-2 border-pink-500 hover:bg-pink-50 rounded-3xl font-bold text-2xl transition-all w-full sm:w-auto">
+                                            📱 INSTAGRAM
+                                        </a>
+                                        <a href={festa.email} className="px-10 py-5 lg:px-14 lg:py-7 bg-white/20 text-white border-2 border-pink/-500 hover:bg-white/40 rounded-3xl font-bold text-2xl transition-all w-full sm:w-auto">
+                                            💌 EMAIL
+                                        </a>
+                                    </div>
+                                </div>
+                            </section>
+                        )}
+
+                        {/* LOGO TELA INTEIRA */}
+                        {activeTab === 'logo' && (
+                            <section className="min-h-[80vh] flex items-center justify-center p-8">
+                                <div className="glass p-12 md:p-20 rounded-3xl max-w-4xl w-full shadow-2xl border border-white/30 glow-pink text-center">
+                                    <h2 className="text-5xl md:text-7xl font-black mb-16 bg-gradient-to-r from-white via-pink-400 to-rose-500 bg-clip-text text-transparent drop-shadow-2xl">
+                                        LOGO OFICIAL
+                                    </h2>
+                                    <div className="flex flex-col items-center gap-12">
+                                        <a href={festa.whatsapp} className="group hover:scale-105 transition-all">
+                                            <img src="imagens/logo.png" alt="Sua Festa Personalizada - Logo Completa" className="logo-full rounded-3xl shadow-2xl glow-pink max-h-[60vh] w-auto mx-auto hover:shadow-4xl transition-all cursor-pointer" />
+                                        </a>
+                                        <div className="text-2xl md:text-3xl font-bold text-white/90">
+                                            ✨ Clique na logo para WhatsApp ✨
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        )}
+
+                        {/* Stats */}
+                        {activeTab === 'stats' && (
+                            <section>
+                                <h2 className="text-6xl md:text-8xl font-black text-center mb-20 bg-gradient-to-r from-white via-pink-400 to-rose-500 bg-clip-text text-transparent drop-shadow-2xl">
+                                    📊
+                                </h2>
+                                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                                    {stats.map((stat, i) => (
+                                        <div key={i} className="glass p-10 md:p-12 rounded-3xl border border-white/20 hover:bg-white/30 hover:scale-105 hover:glow-pink transition-all cursor-pointer">
+                                            <div className="text-6xl md:text-7xl mb-8">{stat.icon}</div>
+                                            <h3 className="text-3xl md:text-4xl font-black mb-6 text-white drop-shadow-lg">{stat.number}</h3>
+                                            <p className="text-2xl font-bold text-white/90 uppercase tracking-wide">{stat.label}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+
+                    </div>
+
+                    {/* Contact Modal */}
+                    {showContact && (
+                        <div className="fixed inset-0 bg-black/80 backdrop-blur-lg z-50 flex items-center justify-center p-6" onClick={() => setShowContact(false)}>
+                            <div className="glass max-w-2xl w-full p-12 md:p-16 rounded-3xl border-4 border-white/40 shadow-2xl glow-pink max-h-[95vh] overflow-auto" onClick={e => e.stopPropagation()}>
+                                <h3 className="text-4xl md:text-6xl font-black mb-12 text-center bg-gradient-to-r from-white via-pink-400 to-rose-500 bg-clip-text text-transparent drop-shadow-2xl">
+                                    💬SUA FESTA PERSONALIZADA
+                                </h3>
+                                <div className="grid md:grid-cols-2 gap-6 mb-12">
+                                    <a href={festa.contatos} className="group p-8 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 rounded-3xl text-2xl font-black text-white text-center shadow-2xl hover:shadow-3xl transition-all glow-pink">
+                                        📱 CONTATOS
+                                        <div className="text-lg font-normal mt-2 opacity-90 group-hover:opacity-100">(88) 99475-3405</div>
+                                    </a>
+                                    <a href={festa.email} className="group p-8 bg-white/20 hover:bg-white/40 border-2 border-white/50 hover:border-white rounded-3xl text-2xl font-bold text-white text-center shadow-xl hover:shadow-2xl transition-all">
+                                        💌 EMAIL
+                                        <div className="text-lg font-normal mt-2 opacity-90">suafesta.personalizada.gl@gmail.com</div>
+                                    </a>
+                                </div>
+                                <button className="w-full p-8 text-2xl font-bold text-white/80 hover:text-white border-2 border-white/50 rounded-3xl transition-all hover:border-white hover:bg-white/20 glow-pink" onClick={() => setShowContact(false)}>
+                                    ❌ FECHAR
+                                </button>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Footer */}
+                    <footer className="glass py-12 md:py-16 text-center border-t border-white/30 mt-24">
+                        <div className="max-w-6xl mx-auto px-6">
+                            <div className="flex flex-col items-center gap-4">
+                                <img src="imagens/logo.png" alt="Logo" className="h-20 w-auto rounded-2xl shadow-xl mx-auto glow-pink" />
+                                <h3 className="text-3xl md:text-4xl font-black mb-6 bg-gradient-to-r from-white via-pink-400 to-rose-500 bg-clip-text text-transparent drop-shadow-lg">
+                                SUA FESTA PERSONALIZADA
+                                </h3>
+                            </div>
+                            <div className="text-xl md:text-2xl mb-8 font-bold opacity-90">
+                                ✨ Instagram Dashboard ✨
+                            </div>
+                            <div className="flex gap-6 justify-center text-xl">
+                                <a href={festa.whatsapp} className="p-4 bg-gradient-to-r from-pink-500 to-rose-500 rounded-2xl hover:scale-110 transition-all glow-pink">💬</a>
+                                <a href={festa.email} className="p-4 bg-white/20 border border-white/50 rounded-2xl hover:scale-110 transition-all">✉️</a>
+                                <a href={festa.instagram} target="_blank" className="p-4 bg-white/20 border border-white/50 rounded-2xl hover:scale-110 transition-all">📱</a>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        };
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
